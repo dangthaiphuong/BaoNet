@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Chủ - BaoNet</title>
+    <link rel="stylesheet" href="styles.css"> 
+</head>
+<body class="home-page">
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo"><h1>BaoNet</h1></div>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Tìm kiếm tin tức...">
+                <button type="button" onclick="searchNews()">Tìm</button>
+            </div>
+            <a href="javascript:void(0)" class="post-news-btn" onclick="goToDashboard()">Đăng tin</a>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <ul>
+            <li><a href="#" class="active" onclick="showCategory('all')">Tất Cả</a></li>
+            <li><a href="#" onclick="showCategory('Xã hội')">Xã Hội</a></li>
+            <li><a href="#" onclick="showCategory('Thời tiết')">Thời Tiết</a></li>
+            <li><a href="#" onclick="showCategory('Du lịch')">Du lịch</a></li>
+            <li><a href="#" onclick="showCategory('Thể thao')">Thể Thao</a></li>
+            <li><a href="#" onclick="showCategory('Công nghệ')">Công Nghệ</a></li>
+            <li><a href="#" onclick="showCategory('Sức Khoẻ')">Sức Khoẻ</a></li>
+        </ul>
+    </nav>
+
+    <main class="news-main-content">
+        <h2>Tin Mới Nhất</h2>
+        <div class="article-grid" id="news-list"></div>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2025 BaoNet. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api';
+        let allNews = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadNews();
+        });
+
+        async function loadNews() {
+            try {
+                const res = await fetch(`${API_URL}/news`);
+                if (!res.ok) throw new Error('Không thể lấy dữ liệu');
+                const data = await res.json();
+                allNews = data;
+                renderNews(data);
+            } catch (err) {
+                console.error('Lỗi load tin:', err);
+                document.getElementById('news-list').innerHTML = `<p>Lỗi tải tin: ${err.message}</p>`;
+            }
+        }
+
+        function renderNews(data) {
+            const newsList = document.getElementById('news-list');
+            if (!newsList) return;
+            if (data.length === 0) {
+                newsList.innerHTML = '<p>Chưa có tin tức</p>';
+                return;
+            }
+            newsList.innerHTML = data.map(n => `
+                <div class="article-card">
+                    ${n.imageUrl ? `<img src="${n.imageUrl}" alt="${n.title}">` : ''}
+                    <div class="article-info">
+                        <h3>${n.title}</h3>
+                        <p class="article-meta">Danh mục: ${n.category} | Ngày đăng: ${new Date(n.createdAt).toLocaleDateString()}</p>
+                        <p class="article-summary">${n.shortDesc || ''}</p>
+                        <a href="article.html?id=${n._id}" class="read-more">Đọc thêm</a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showCategory(category) {
+            if (category === 'all') renderNews(allNews);
+            else renderNews(allNews.filter(n => n.category.toLowerCase() === category.toLowerCase()));
+        }
+
+        function searchNews() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            const filtered = allNews.filter(n => n.title.toLowerCase().includes(query));
+            renderNews(filtered);
+        }
+
+        function goToDashboard() {
+            const token = localStorage.getItem('token');
+            window.location.href = token ? 'post.html' : 'login.html';
+        }
+    </script>
+</body>
+</html>

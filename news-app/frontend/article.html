@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài viết - BaoNet</title>
+    <link rel="stylesheet" href="styles.css"> 
+</head>
+<body class="article-page">
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo"><h1>BaoNet</h1></div>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Tìm kiếm tin tức...">
+                <button type="button" onclick="searchNews()">Tìm</button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <ul>
+            <li><a href="index.html">Tất Cả</a></li>
+            <li><a href="#">Xã Hội</a></li>
+            <li><a href="#">Thời Tiết</a></li>
+            <li><a href="#">Du lịch</a></li>
+            <li><a href="#">Thể Thao</a></li>
+            <li><a href="#">Công Nghệ</a></li>
+            <li><a href="#">Sức Khoẻ</a></li>
+        </ul>
+    </nav>
+
+    <main class="article-detail-content">
+        <article>
+            <h2 class="article-title">Đang tải...</h2>
+            <p class="article-meta"></p>
+            <img id="articleImage" src="" alt="Ảnh minh họa bài viết" style="display:none;">
+            <div class="article-body"></div>
+        </article>
+
+        <a href="index.html" class="back-to-home-link">← Quay lại trang chủ</a>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2025 BaoNet. Tất cả quyền được bảo lưu.</p>
+    </footer>
+
+<script>
+const API_URL = 'http://localhost:3000/api';
+const urlParams = new URLSearchParams(window.location.search);
+const postId = urlParams.get('id');
+
+const articleTitle = document.querySelector('.article-title');
+const articleMeta = document.querySelector('.article-meta');
+const articleBody = document.querySelector('.article-body');
+const articleImage = document.getElementById('articleImage');
+
+async function loadArticle() {
+    if (!postId) {
+        articleTitle.textContent = 'Bài viết không tồn tại';
+        articleBody.innerHTML = '<p>ID bài viết không được cung cấp.</p>';
+        return;
+    }
+
+    try {
+        const res = await fetch(`${API_URL}/news/${postId}`);
+        if (!res.ok) throw new Error(`Lỗi tải bài viết (${res.status})`);
+        const news = await res.json();
+
+        // Hiển thị thông tin bài viết
+        articleTitle.textContent = news.title || 'Không có tiêu đề';
+        const categoryLink = news.category ? `index.html?category=${encodeURIComponent(news.category)}` : '#';
+        articleMeta.innerHTML = `
+            Danh mục: <a href="${categoryLink}">${news.category || 'Chưa có'}</a> | 
+            Ngày đăng: ${news.createdAt ? new Date(news.createdAt).toLocaleDateString() : 'Không rõ'} | 
+            Nguồn: BaoNet
+        `;
+
+        // Hiển thị ảnh nếu có
+        if (news.imageUrl) {
+            articleImage.src = news.imageUrl;
+            articleImage.style.display = 'block';
+        } else {
+            articleImage.style.display = 'none';
+        }
+
+        // Hiển thị nội dung
+        articleBody.innerHTML = news.content ? news.content : '<p>Chưa có nội dung chi tiết.</p>';
+
+    } catch (err) {
+        console.error(err);
+        articleTitle.textContent = 'Không thể tải bài viết';
+        articleBody.innerHTML = `<p>${err.message}</p>`;
+        articleImage.style.display = 'none';
+    }
+}
+
+// Tìm kiếm nhanh từ trang bài viết
+function searchNews() {
+    const query = document.getElementById('searchInput').value.trim();
+    if (query) {
+        window.location.href = `index.html?search=${encodeURIComponent(query)}`;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', loadArticle);
+</script>
+</body>
+</html>
