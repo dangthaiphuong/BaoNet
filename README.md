@@ -1,21 +1,65 @@
-# BaoNet
+#  News App
 
-Ứng dụng web tin tức sử dụng **Node.js**, **Express** và **MongoDB**.
+Ứng dụng web quản lý tin tức viết bằng **Node.js + Express + MongoDB**.
 
 ---
 
-## Cách chạy dự án
+## 1. Yêu cầu môi trường
 
-1. **Cài đặt Node.js và MongoDB**
-   - Tải Node.js tại: https://nodejs.org
-   - Tải MongoDB Community Server tại: https://www.mongodb.com/try/download/community
-   - Cài xong đảm bảo mở được lệnh `node -v` và `mongo --version`
+Cần cài trước:
 
-2. **Giải nén file dự án**
-   - Giải nén thư mục `news-app`.
+- **Node.js** (>=14) → [Tải tại đây](https://nodejs.org/)
+- **MongoDB Community Server** (>=5.0) → [Tải tại đây](https://www.mongodb.com/try/download/community)
+- **MongoDB Database Tools** (nếu muốn dùng mongodump/mongorestore) → [Tải tại đây](https://www.mongodb.com/try/download/database-tools)
 
-3. **Cài đặt package Node.js**
-   - Mở Command Prompt / PowerShell:
-   ```bash
-   cd đường-dẫn-đến-thư-mục-news-app
-   npm install
+## 2. Cài đặt dự án
+
+Giải nén thư mục dự án (ví dụ `news-app/`).
+Mở **Terminal  tại thư mục đó và chạy:
+
+npm install
+
+Lệnh này sẽ cài các package Node.js cần thiết.
+## 3. Chạy ứng dụng
+node server.js
+Mặc định ứng dụng chạy tại:
+[http://localhost:3000](http://localhost:3000)
+
+## 4. Khôi phục database từ backup (nếu có file backup_folder)
+có file `backup_folder` (do em gửi kèm)
+Ví dụ: mongorestore --db newsdb C:\Users\dangt\news-app\backup_folder\newsdb
+
+
+## 5. Tóm tắt các bước chạy nhanh
+
+1. Cài Node.js + MongoDB (+ Database Tools nếu khôi phục DB).
+2. Mở terminal trong thư mục `news-app/`.
+3. Chạy `npm install`.
+4. Chạy `node seed.js` (hoặc `mongorestore` nếu muốn khôi phục DB).
+5. Chạy `node server.js`.
+6. Mở [http://localhost:3000](http://localhost:3000).
+
+## 6. Cấu trúc thư mục
+news-app/
+│
+├── backup/               # Backup database MongoDB
+│   └── newsdb/           
+│       ├── news.bson
+│       ├── users.bson
+│       ├── *.metadata.json
+│       └── prelude.json
+│
+├── backend/              # Code backend (Express + MongoDB)
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── seed.js
+│   └── server.js
+│
+├── frontend/             # Giao diện người dùng
+│   ├── article.html
+│   ├── dashboard.css
+│   └── ...
+│
+├── package.json
+└── README.md
