@@ -19,7 +19,7 @@ module.exports = (req, res, next) => {
     }
 
     req.user = {
-      id: decoded.id.toString(), // đảm bảo dạng string
+      id: decoded.id.toString(), 
       email: decoded.email || null
     };
 

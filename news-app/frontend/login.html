@@ -49,7 +49,7 @@
           localStorage.setItem('token', data.token);
           localStorage.setItem('user', JSON.stringify(data.user || {}));
           alert('Đăng nhập thành công!');
-          window.location.href = 'post.html'; // chuyển sang post.html
+          window.location.href = 'post.html';
         } else {
           alert(data.message || 'Đăng nhập thất bại');
         }

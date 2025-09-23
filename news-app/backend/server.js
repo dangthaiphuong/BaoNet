@@ -7,7 +7,7 @@ const newsRoutes = require('./routes/news');
 
 const app = express();
 app.use(cors());
-app.use(express.json()); // thay body-parser bằng built-in
+app.use(express.json());
 
 // 🔹 Kết nối MongoDB
 mongoose.connect('mongodb://localhost:27017/newsdb')

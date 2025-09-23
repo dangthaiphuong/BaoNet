@@ -10,7 +10,7 @@
   <header class="main-header">
     <div class="header-content">
       <div class="logo">
-        <!-- BaoNet trở thành link -->
+        
         <h1><a href="index.html">BaoNet</a></h1>
       </div>
       <div class="search-bar">
@@ -36,7 +36,6 @@
   <main class="news-main-content">
     <h2>Tin Mới Nhất</h2>
     <div class="article-grid" id="news-list"></div>
-    <!-- khu vực phân trang -->
     <div id="pagination"></div>
   </main>
 
@@ -78,7 +77,6 @@
         return;
       }
 
-      // cắt mảng theo trang
       const startIndex = (currentPage - 1) * itemsPerPage;
       const endIndex = startIndex + itemsPerPage;
       const paginatedData = data.slice(startIndex, endIndex);
@@ -122,7 +120,7 @@
     }
 
     function showCategory(category) {
-      currentPage = 1; // reset về trang 1
+      currentPage = 1; 
       if (category === 'all') {
         filteredNews = allNews;
       } else {
@@ -133,7 +131,7 @@
 
     function searchNews() {
       const query = document.getElementById('searchInput').value.trim().toLowerCase();
-      currentPage = 1; // reset về trang 1
+      currentPage = 1; 
       filteredNews = allNews.filter(n => n.title.toLowerCase().includes(query));
       renderNews(filteredNews);
     }

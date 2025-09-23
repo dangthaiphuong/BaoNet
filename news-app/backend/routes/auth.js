@@ -6,9 +6,8 @@ const User = require('../models/User');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'secret-key'; // dùng biến môi trường
 
-// ------------------------
+
 // Đăng ký
-// ------------------------
 router.post('/register', async (req, res) => {
   const { email, password } = req.body;
   try {

@@ -16,13 +16,13 @@ const News = mongoose.models.News || mongoose.model('News', newsSchema);
 // 🔹 Khai báo categories
 const categories = ['Thời sự', 'Thể thao', 'Công nghệ', 'Giải trí', 'Kinh tế', 'Sức khỏe', 'Du lịch'];
 
-// ✅ Kết nối MongoDB
+//  Kết nối MongoDB
 mongoose.connect('mongodb://localhost:27017/newsdb')
   .then(async () => {
     console.log('✅ Đã kết nối MongoDB');
-    // // 🗑️ Xóa toàn bộ dữ liệu cũ
+    // //  Xóa toàn bộ dữ liệu cũ
     // await News.deleteMany({});
-    // console.log('🗑️ Đã xóa tất cả bài viết cũ');
+    // console.log(' Đã xóa tất cả bài viết cũ');
 
     const totalArticles = 5; // 1.000 bài
     const batchSize = 1;      // insert mỗi lần 100 bài

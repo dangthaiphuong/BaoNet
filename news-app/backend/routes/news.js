@@ -2,10 +2,10 @@
 const express = require('express');
 const router = express.Router();
 const mongoose = require('mongoose');
-const auth = require('../middleware/auth'); // middleware xác thực
+const auth = require('../middleware/auth'); 
 const News = require('../models/News');
 
-// ---- DELETE /news/:id ----
+// DELETE /news/:id 
 // Đặt DELETE trước GET /:id để tránh 404
 router.delete('/:id', auth, async (req, res) => {
   try {
@@ -27,7 +27,7 @@ router.delete('/:id', auth, async (req, res) => {
   }
 });
 
-// ---- PUT /news/:id ----
+// PUT /news/:id
 router.put('/:id', auth, async (req, res) => {
   try {
     const { id } = req.params;
@@ -57,7 +57,7 @@ router.put('/:id', auth, async (req, res) => {
   }
 });
 
-// ---- GET /news/mine ----
+//GET /news/mine
 router.get('/mine', auth, async (req, res) => {
   try {
     const userId = req.user.id;
@@ -77,7 +77,7 @@ router.get('/mine', auth, async (req, res) => {
   }
 });
 
-// ---- GET /news ----
+// GET /news
 router.get('/', async (req, res) => {
   try {
     let q = '';
@@ -93,7 +93,7 @@ router.get('/', async (req, res) => {
   }
 });
 
-// ---- GET /news/:id ----
+// GET /news/:id
 router.get('/:id', async (req, res) => {
   try {
     const { id } = req.params;
@@ -109,7 +109,7 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-// ---- POST /news ----
+// POST /news 
 router.post('/', auth, async (req, res) => {
   try {
     const userId = req.user.id;

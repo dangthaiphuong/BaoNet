@@ -3,7 +3,6 @@ const token = localStorage.getItem('token');
 let allNews = []; // lưu toàn bộ tin để filter
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Ẩn/hiện nút đăng xuất + form đăng bài
   if (token) {
     const logoutBtn = document.getElementById('logoutBtn');
     const postSection = document.getElementById('post-section');
@@ -16,7 +15,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (postSection) postSection.style.display = 'none';
   }
 
-  // Load tin tức
   loadNews();
 
   // Submit form đăng bài
@@ -29,20 +27,20 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-// ✅ Lấy và render tin tức
+// Lấy và render tin tức
 async function loadNews() {
   try {
     const res = await fetch(`${API_URL}/news`);
     if (!res.ok) throw new Error('Không thể lấy dữ liệu');
     const data = await res.json();
-    allNews = data; // lưu toàn bộ dữ liệu
+    allNews = data; 
     renderNews(data);
   } catch (err) {
     console.error('Lỗi load tin:', err);
   }
 }
 
-// ✅ Render tất cả tin tức dọc, căn giữa
+// Render tất cả tin tức dọc, căn giữa
 function renderNews(data) {
   const newsList = document.getElementById('news-list');
   if (!newsList) return;
@@ -62,13 +60,13 @@ function renderNews(data) {
   `).join('');
 }
 
-// ✅ Lọc theo danh mục
+// Lọc theo danh mục
 function showCategory(category) {
   const filtered = allNews.filter(n => n.category === category);
   renderNews(filtered);
 }
 
-// ✅ Đăng bài mới
+// Đăng bài mới
 async function postNews() {
   const title = document.getElementById('title').value;
   const shortDesc = document.getElementById('shortDesc').value;
@@ -99,7 +97,7 @@ async function postNews() {
   }
 }
 
-// ✅ Đăng xuất
+// Đăng xuất
 function logout() {
   localStorage.removeItem('token');
   alert('Đã đăng xuất');
