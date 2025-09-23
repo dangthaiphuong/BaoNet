@@ -5,11 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bài viết - BaoNet</title>
     <link rel="stylesheet" href="styles.css"> 
+    <style>
+      .logo a {
+        text-decoration: none;
+        color: inherit;
+      }
+      .back-to-home-link {
+        display: inline-block;
+        margin-top: 20px;
+        text-decoration: none;
+        color: #007bff;
+      }
+      .back-to-home-link:hover {
+        text-decoration: underline;
+      }
+    </style>
 </head>
 <body class="article-page">
     <header class="main-header">
         <div class="header-content">
-            <div class="logo"><h1>BaoNet</h1></div>
+            <div class="logo">
+              <!-- BaoNet có link về trang chủ -->
+              <h1><a href="index.html">BaoNet</a></h1>
+            </div>
             <div class="search-bar">
                 <input type="text" id="searchInput" placeholder="Tìm kiếm tin tức...">
                 <button type="button" onclick="searchNews()">Tìm</button>
@@ -20,12 +38,12 @@
     <nav class="main-nav">
         <ul>
             <li><a href="index.html">Tất Cả</a></li>
-            <li><a href="#">Xã Hội</a></li>
-            <li><a href="#">Thời Tiết</a></li>
-            <li><a href="#">Du lịch</a></li>
-            <li><a href="#">Thể Thao</a></li>
-            <li><a href="#">Công Nghệ</a></li>
-            <li><a href="#">Sức Khoẻ</a></li>
+            <li><a href="index.html?category=Xã hội">Xã Hội</a></li>
+            <li><a href="index.html?category=Thời tiết">Thời Tiết</a></li>
+            <li><a href="index.html?category=Du lịch">Du lịch</a></li>
+            <li><a href="index.html?category=Thể thao">Thể Thao</a></li>
+            <li><a href="index.html?category=Công nghệ">Công Nghệ</a></li>
+            <li><a href="index.html?category=Sức khoẻ">Sức Khoẻ</a></li>
         </ul>
     </nav>
 

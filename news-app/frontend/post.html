@@ -45,6 +45,7 @@
             </tbody>
           </table>
         </div>
+        <div id="pagination" class="pagination"></div>
       </section>
 
       <section class="admin-panel add-news-panel">
@@ -57,8 +58,7 @@
           <div class="form-group">
             <label for="category">Danh mục:</label>
             <select id="category" name="category" class="form-control" required>
-              <option value="Xã Hội">Xã Hội</option>
-              <option value="Thời Tiết">Thời Tiết</option>
+              <option value="Xã Hội">Xã Hội</option><option value="Thời Tiết">Thời Tiết</option>
               <option value="Du lịch">Du lịch</option>
               <option value="Thể Thao">Thể Thao</option>
               <option value="Công Nghệ">Công Nghệ</option>
@@ -92,23 +92,23 @@
 const API_URL = 'http://localhost:3000/api';
 const token = localStorage.getItem('token');
 const newsTableBody = document.getElementById('newsTableBody');
+const pagination = document.getElementById('pagination');
 
 if (!token) {
   alert('Bạn cần đăng nhập để vào dashboard!');
   window.location.href = 'login.html';
 }
 
-// Biến toàn cục lưu trạng thái bài đang sửa
 let editingNewsId = null;
 let allNews = [];
+let currentPage = 1;
+const newsPerPage = 12;
 
-// Đăng xuất
 document.getElementById('logoutBtn').addEventListener('click', () => {
   localStorage.removeItem('token');
   window.location.href = 'index.html';
 });
 
-// Load danh sách tin tức của user hiện tại
 async function loadNewsList(query = '') {
   try {
     const url = query
@@ -125,54 +125,67 @@ async function loadNewsList(query = '') {
     }
 
     const news = await res.json();
-    allNews = news; // lưu toàn bộ danh sách để dùng khi sửa
-    renderNewsTable(news);
+    allNews = news;
+    renderPage(1);
   } catch (err) {
     console.error(err);
     newsTableBody.innerHTML = `<tr><td colspan="5">Lỗi tải dữ liệu: ${err.message}</td></tr>`;
   }
 }
 
-// Render bảng tin
+function renderPage(page) {
+  currentPage = page;
+  const start = (page - 1) * newsPerPage;
+  const end = start + newsPerPage;
+  const news = allNews.slice(start, end);
+  renderNewsTable(news);
+  renderPagination();
+}
+
 function renderNewsTable(news) {
   if (!news || news.length === 0) {
     newsTableBody.innerHTML = '<tr><td colspan="5">Chưa có tin tức</td></tr>';
     return;
   }
-
-  newsTableBody.innerHTML = news.map(n => `
+newsTableBody.innerHTML = news.map(n => `
     <tr id="news-row-${n._id}">
       <td>${n._id}</td>
       <td>${n.title}</td>
       <td>${n.category}</td>
       <td>${new Date(n.createdAt).toLocaleDateString()}</td>
       <td class="text-center">
-        <button onclick="editNews('${n._id}')">Sửa</button>
-        <button onclick="deleteNews('${n._id}')">Xóa</button>
+        <button class="btn-edit" onclick="editNews('${n._id}')">Sửa</button>
+        <button class="btn-delete" onclick="deleteNews('${n._id}')">Xóa</button>
       </td>
     </tr>
   `).join('');
+
 }
 
-// Load dữ liệu bài vào form khi sửa
+function renderPagination() {
+  const totalPages = Math.ceil(allNews.length / newsPerPage);
+  pagination.innerHTML = '';
+  for (let i = 1; i <= totalPages; i++) {
+    const btn = document.createElement('button');
+    btn.innerText = i;
+    if (i === currentPage) btn.classList.add('active');
+    btn.addEventListener('click', () => renderPage(i));
+    pagination.appendChild(btn);
+  }
+}
+
 function loadNewsIntoForm(news) {
   document.getElementById('title').value = news.title;
   document.getElementById('category').value = news.category;
   document.getElementById('shortDesc').value = news.shortDesc || '';
   document.getElementById('content').value = news.content || '';
   document.getElementById('imageUrl').value = news.imageUrl || '';
-
   editingNewsId = news._id;
 
-  // Đổi nút submit
-  const submitBtn = document.querySelector('#newsForm button[type="submit"]');
-  if (submitBtn) submitBtn.textContent = 'Cập nhật bài';
-
-  // Hiện nút hủy
+  document.querySelector('#newsForm button[type="submit"]').textContent = 'Cập nhật bài';
   document.getElementById('cancelEditBtn').style.display = 'inline-block';
 }
 
-// Chỉnh sửa hàm editNews
 function editNews(id) {
   const news = allNews.find(n => n._id === id);
   if (!news) {
@@ -183,7 +196,6 @@ function editNews(id) {
   document.getElementById('newsForm').scrollIntoView({ behavior: 'smooth' });
 }
 
-// Hủy sửa
 document.getElementById('cancelEditBtn').addEventListener('click', () => {
   editingNewsId = null;
   document.getElementById('newsForm').reset();
@@ -191,7 +203,6 @@ document.getElementById('cancelEditBtn').addEventListener('click', () => {
   document.getElementById('cancelEditBtn').style.display = 'none';
 });
 
-// Xóa bài
 async function deleteNews(id) {
   if (!confirm('Bạn có chắc muốn xóa tin này?')) return;
 
@@ -206,27 +217,22 @@ async function deleteNews(id) {
       throw new Error(`Xóa thất bại (${res.status} ${res.statusText} | ${errText})`);
     }
 
-    const row = document.getElementById(`news-row-${id}`);
-    if (row) row.remove();
-
     alert('Xóa thành công');
-    // Nếu đang sửa bài vừa xóa, reset form
     if (editingNewsId === id) {
       document.getElementById('cancelEditBtn').click();
     }
+    loadNewsList();
   } catch (err) {
     console.error(err);
     alert('Có lỗi xảy ra khi xóa tin: ' + err.message);
   }
 }
 
-// Tìm kiếm
 function searchNews() {
   const query = document.getElementById('searchInput').value.trim();
   loadNewsList(query);
 }
 
-// Thêm / Cập nhật bài mới
 document.getElementById('newsForm').addEventListener('submit', async function(e) {
   e.preventDefault();
 
@@ -240,9 +246,7 @@ document.getElementById('newsForm').addEventListener('submit', async function(e)
 
   try {
     let res, newNews;
-    if (editingNewsId) {
-      // PUT update
-      res = await fetch(`${API_URL}/news/${editingNewsId}`, {
+    if (editingNewsId) {res = await fetch(`${API_URL}/news/${editingNewsId}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -256,24 +260,7 @@ document.getElementById('newsForm').addEventListener('submit', async function(e)
       }
       newNews = await res.json();
       alert('Cập nhật bài thành công');
-      // Cập nhật bảng ngay
-      const row = document.getElementById(`news-row-${editingNewsId}`);
-      if (row) {
-        row.outerHTML = `
-          <tr id="news-row-${newNews._id}">
-            <td>${newNews._id}</td>
-            <td>${newNews.title}</td>
-            <td>${newNews.category}</td>
-            <td>${new Date(newNews.createdAt).toLocaleDateString()}</td>
-            <td class="text-center">
-              <button onclick="editNews('${newNews._id}')">Sửa</button>
-              <button onclick="deleteNews('${newNews._id}')">Xóa</button>
-            </td>
-          </tr>
-        `;
-      }
     } else {
-      // POST mới
       res = await fetch(`${API_URL}/news`, {
         method: 'POST',
         headers: {
@@ -288,36 +275,20 @@ document.getElementById('newsForm').addEventListener('submit', async function(e)
       }
       newNews = await res.json();
       alert('Đăng tin thành công');
-      const newRow = `
-        <tr id="news-row-${newNews._id}">
-          <td>${newNews._id}</td>
-          <td>${newNews.title}</td>
-          <td>${newNews.category}</td>
-          <td>${new Date(newNews.createdAt).toLocaleDateString()}</td>
-          <td class="text-center">
-            <button onclick="editNews('${newNews._id}')">Sửa</button>
-            <button onclick="deleteNews('${newNews._id}')">Xóa</button>
-          </td>
-        </tr>
-      `;
-      newsTableBody.insertAdjacentHTML('afterbegin', newRow);
     }
 
-    // Reset form và trạng thái
     this.reset();
     editingNewsId = null;
     document.querySelector('#newsForm button[type="submit"]').textContent = 'Đăng Bài';
     document.getElementById('cancelEditBtn').style.display = 'none';
-    loadNewsList(); // reload danh sách để cập nhật allNews
+    loadNewsList();
   } catch (err) {
     console.error(err);
     alert('Có lỗi xảy ra: ' + err.message);
   }
 });
 
-// Load danh sách khi DOM load
 document.addEventListener('DOMContentLoaded', () => loadNewsList());
-
 </script>
 </body>
 </html>

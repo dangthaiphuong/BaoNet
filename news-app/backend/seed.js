@@ -1,4 +1,3 @@
-// seed.js
 const mongoose = require('mongoose');
 
 // ✅ Khai báo schema News
@@ -14,47 +13,45 @@ const newsSchema = new mongoose.Schema({
 // ✅ Tránh lỗi khi chạy nhiều lần
 const News = mongoose.models.News || mongoose.model('News', newsSchema);
 
+// 🔹 Khai báo categories
+const categories = ['Thời sự', 'Thể thao', 'Công nghệ', 'Giải trí', 'Kinh tế', 'Sức khỏe', 'Du lịch'];
+
 // ✅ Kết nối MongoDB
 mongoose.connect('mongodb://localhost:27017/newsdb')
   .then(async () => {
     console.log('✅ Đã kết nối MongoDB');
+    // // 🗑️ Xóa toàn bộ dữ liệu cũ
+    // await News.deleteMany({});
+    // console.log('🗑️ Đã xóa tất cả bài viết cũ');
 
-    const sampleData = [
-      {
-        title: 'Chính phủ công bố gói hỗ trợ mới',
-        shortDesc: 'Gói hỗ trợ nhằm giúp doanh nghiệp vượt qua khó khăn.',
-        content: 'Nội dung bài viết dài hơn...',
-        category: 'Thời sự',
-        imageUrl: 'https://picsum.photos/600/300?1'
-      },
-      {
-        title: 'Đội tuyển Việt Nam giành chiến thắng',
-        shortDesc: 'Tuyển Việt Nam thắng đậm tại vòng loại.',
-        content: 'Chi tiết trận đấu...',
-        category: 'Thể thao',
-        imageUrl: 'https://picsum.photos/600/300?2'
-      },
-      {
-        title: 'Apple ra mắt iPhone mới',
-        shortDesc: 'Mẫu iPhone mới với nhiều tính năng.',
-        content: 'Chi tiết sản phẩm...',
-        category: 'Công nghệ',
-        imageUrl: 'https://picsum.photos/600/300?3'
-      }
-    ];
+    const totalArticles = 5; // 1.000 bài
+    const batchSize = 1;      // insert mỗi lần 100 bài
+    let batch = [];
 
-    for (const data of sampleData) {
-      // Kiểm tra xem tiêu đề đã tồn tại chưa
-      const exists = await News.findOne({ title: data.title });
+    for (let i = 1; i <= totalArticles; i++) {
+      const title = `Bài viết mẫu số ${i}`;
+      
+      // Kiểm tra tồn tại bài mẫu theo title để giữ dữ liệu người dùng
+      const exists = await News.findOne({ title });
       if (!exists) {
-        await News.create(data);
-        console.log('🆕 Thêm bài:', data.title);
-      } else {
-        console.log('✔ Bài đã tồn tại, bỏ qua:', data.title);
+        batch.push({
+          title,
+          shortDesc: `Mô tả ngắn của bài viết số ${i}`,
+          content: `Nội dung chi tiết của bài viết số ${i}`,
+          category: categories[Math.floor(Math.random() * categories.length)],
+          imageUrl: `https://picsum.photos/600/300?random=${i}`
+        });
+      }
+
+      // Khi batch đủ size hoặc là bài cuối cùng thì insert
+      if (batch.length === batchSize || i === totalArticles) {
+        await News.insertMany(batch);
+        console.log(`🆕 Đã thêm batch từ bài ${i - batch.length + 1} đến ${i}`);
+        batch = [];
       }
     }
 
-    console.log('🎉 Hoàn tất seed dữ liệu');
+    console.log('🎉 Hoàn tất seed 1.000 bài, dữ liệu người dùng vẫn giữ nguyên');
     mongoose.connection.close();
     process.exit();
   })

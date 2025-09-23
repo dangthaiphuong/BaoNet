@@ -11,28 +11,47 @@ body.home-page {
     color: #fff;
     padding: 15px 0;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    position: fixed;   /* cố định header */
+    position: fixed;  
     top: 0;
     left: 0;
     width: 100%;
     z-index: 999;  
 }
 
-/* Nav cũng cố định nếu muốn */
+ /* CSS gợi ý cho phân trang */
+.pagination {
+    margin-top: 20px;
+    text-align: center;
+}
+.page-btn {
+    margin: 0 5px;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    background: #eee;
+    cursor: pointer;
+}
+.page-btn.active {
+    background: #c00;
+    color: #fff;
+    font-weight: bold;
+}
+.page-btn:hover {
+    background: #ddd;
+}
+
 .main-nav {
     position: fixed;
-    top: 70px; /* khoảng cách bằng chiều cao header */
+    top: 70px; 
     left: 0;
     width: 100%;
     z-index: 998;
 }
 
-/* Thêm padding-top cho nội dung chính để không bị header che */
 body.home-page .news-main-content {
-    padding-top: 140px; /* header + nav = ~140px, điều chỉnh theo thực tế */
+    padding-top: 140px; 
 }
 
-/* Nếu muốn nav nằm dưới header nhưng không che content */
 body.home-page .main-nav + .news-main-content {
     margin-top: 10px;
 }
@@ -66,10 +85,9 @@ body.home-page .main-nav + .news-main-content {
 .search-and-buttons {
     display: flex;
     align-items: center;
-    gap: 15px; /* Tạo khoảng cách giữa các thành phần */
+    gap: 15px; 
 }
 
-/* Kiểu dáng cho nút "Đăng tin" mới */
 .post-news-btn {
     padding: 10px 18px;
     background-color: #f7d55c;
@@ -185,6 +203,103 @@ body.home-page .main-nav + .news-main-content {
     object-fit: cover; 
     display: block;
 }
+.article-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    overflow: hidden;
+    height: 100%; 
+}
+
+.article-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.article-info {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.article-info h3 {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 6px;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2; 
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.article-meta {
+    font-size: 0.85rem;
+    color: #777;
+    margin-bottom: 6px;
+}
+
+.article-summary {
+    flex: 1;
+    font-size: 0.95rem;
+    line-height: 1.4;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 3; 
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.read-more {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 6px 12px;
+    background: #c00;
+    color: #fff;
+    border-radius: 4px;
+    text-decoration: none;
+    text-align: center;
+}
+.read-more:hover {
+    background: #900;
+}
+/*Pagination CSS */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 30px 0;
+    gap: 8px;
+}
+.pagination .page-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid #ddd;
+    background: #fff;
+    color: #333;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+.pagination .page-btn:hover {
+    background: #f2f2f2;
+}
+.pagination .active {
+    background: #c00;
+    color: #fff;
+    border-color: #c00;
+    font-weight: bold;
+}
 
 .article-info {
     padding: 15px;
@@ -290,7 +405,7 @@ body.home-page .main-nav + .news-main-content {
 }
 
 
-/* === FORM ĐĂNG NHẬP / ĐĂNG KÝ === */
+/* FORM ĐĂNG NHẬP / ĐĂNG KÝ*/
 /*Css chung*/
 body {
     font-family: Arial, sans-serif;
@@ -400,7 +515,7 @@ body.auth-page {
     text-decoration: underline;
 }
  /*article*/
- /* === HEADER & NAV CỐ ĐỊNH TRÊN TRANG ARTICLE === */
+ /*HEADER & NAV CỐ ĐỊNH TRÊN TRANG ARTICLE*/
 .article-page .main-header {
     position: fixed;
     top: 0;
@@ -424,7 +539,7 @@ body.auth-page {
 
 .article-page .main-nav {
     position: fixed;
-    top: 70px; /* chiều cao header */
+    top: 70px;
     left: 0;
     width: 100%;
     z-index: 998;
@@ -458,17 +573,16 @@ body.auth-page {
     color: #fff;
 }
 
-/* Đẩy nội dung bài viết xuống tránh bị che */
+
 .article-page .article-detail-content {
     max-width: 900px;
     margin: 20px auto;
-    padding: 160px 20px 20px 20px; /* padding-top = header + nav (70 + 70px) */
+    padding: 160px 20px 20px 20px;
     background-color: #fff;
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
-/* Các style khác của article */
 .article-title {
     font-size: 2.5em;
     color: #333;
@@ -527,6 +641,77 @@ body.auth-page {
     text-decoration: underline;
 }
 
+
+.article-card {
+    cursor: pointer;
+    transition: box-shadow 0.3s ease;
+}
+.article-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+#pagination {
+    text-align: center;
+    margin-top: 20px;
+}
+#pagination button {
+    margin: 0 5px;
+    padding: 6px 12px;
+    cursor: pointer;
+}
+#pagination button.active {
+    background-color: #dd1d37;
+    color: #fff;
+    font-weight: bold;
+}
+
+.logo a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    gap: 5px;
+}
+.pagination button {
+    padding: 5px 10px;
+    border: 1px solid #ccc;
+    background-color: white;
+    cursor: pointer;
+}
+.pagination button.active {
+    background-color: #007bff;
+    color: white;
+}
+.pagination button:hover {
+    background-color: #e0e0e0;
+}
+
+.news-list-panel {
+display: flex;
+flex-direction: column;
+height: 900px; 
+}
+
+.news-list-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.news-list {
+  flex: 1;
+  overflow-y: auto; 
+}
+
+.pagination {
+  margin-top: auto;
+}
+
+
 /* Responsive */
 @media (max-width: 768px) {
     .article-page .header-content {
@@ -538,7 +723,7 @@ body.auth-page {
         justify-content: center;
     }
     .article-page .article-detail-content {
-        padding-top: 180px; /* header + nav responsive cao hơn */
+        padding-top: 180px; 
         padding-left: 15px;
         padding-right: 15px;
     }
