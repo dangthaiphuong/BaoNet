@@ -40,26 +40,42 @@ Ví dụ: mongorestore --db newsdb C:\Users\dangt\news-app\backup_folder\newsdb
 6. Mở [http://localhost:3000](http://localhost:3000).
 
 ## 6. Cấu trúc thư mục
+
+```bash
 news-app/
 │
 ├── backup/               # Backup database MongoDB
 │   └── newsdb/           
 │       ├── news.bson
 │       ├── users.bson
-│       ├── *.metadata.json
+│       ├── news.metadata.json
+│       ├── users.metadata.json
 │       └── prelude.json
 │
 ├── backend/              # Code backend (Express + MongoDB)
 │   ├── middleware/
 │   ├── models/
+│   │   ├── news.js
+│   │   └── user.js
 │   ├── routes/
+│   │   ├── auth.js
+│   │   └── news.js
 │   ├── seed.js
 │   └── server.js
 │
 ├── frontend/             # Giao diện người dùng
+│   ├── img/              # Hình ảnh giao diện
+│   ├── js/               # File JavaScript frontend
+│   ├── app.js
 │   ├── article.html
 │   ├── dashboard.css
-│   └── ...
+│   ├── index.html
+│   ├── login.html
+│   ├── post.html
+│   ├── register.html
+│   └── styles.css
 │
+├── node_modules/         # Thư viện cài bằng npm
 ├── package.json
+├── package-lock.json
 └── README.md
